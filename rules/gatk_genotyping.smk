@@ -21,6 +21,7 @@ rule haplotype_caller:
         -L {params.region} \
         -ploidy {params.ploidy} \
         --max-mnp-distance 0
+        gatk IndexFeatureFile -I {output}
         """
 
 # (2) Merge VCFs
@@ -32,7 +33,7 @@ rule merge_gvcfs:
     output:
         "/global/scratch/users/arphillips/data/vcf/gatk/merged/{geno}_p{geno_ploidy}.merged.g.vcf.gz"
     params:
-        pre = "data/vcf/gatk/called/{geno}",
+        pre = "/global/scratch/users/arphillips/data/vcf/gatk/called/{geno}",
         list = "data/vcf/gatk/called/{geno}.list"
     shell:
         """
@@ -41,6 +42,7 @@ rule merge_gvcfs:
         -I {params.list} \
         -O {output}
         rm {params.list}
+        gatk IndexFeatureFile -I {output}
         """
 
 # (3) Individually genotype with correct ploidy level specified
@@ -49,15 +51,15 @@ rule indv_geno:
         vcf = "/global/scratch/users/arphillips/data/vcf/gatk/merged/{geno}_p{geno_ploidy}.merged.g.vcf.gz",
         ref = config["data"]["reference"]["genome"]
     output:
-       "data/vcf/gatk/genotyped/{geno}_p{geno_ploidy}.g.vcf.gz"
+       "/global/scratch/users/arphillips/data/vcf/gatk/genotyped/{geno}_p{geno_ploidy}.g.vcf.gz"
     params:
         ploidy = "{geno_ploidy}",
-        tmpdir =  "/global/scratch/users/arphillips/tmp/joint_geno/{geno}",
+        tmpdir =  "/global/scratch/users/arphillips/tmp/joint_geno/{geno}"
     shell:
         """
         gatk IndexFeatureFile -I {input.vcf}
         mkdir -p {params.tmpdir}
-        gatk GenotypeGVCFs \
+        gatk GenotypeGVCFs --java-options "-Xmx9g" \
         -R {input.ref} \
         -V {input.vcf} \
         -G StandardAnnotation \
@@ -67,13 +69,14 @@ rule indv_geno:
         --sample-ploidy {params.ploidy} \
         -O {output}
         rm -rf {params.tmpdir}
+        gatk IndexFeatureFile -I {output}
         """
 
 # (4) Concatenate gvcfs
 # java -jar GenomeAnalysisTK.jar -T ineVariants --variant /global/scratch/projects/fc_moilab/aphillips/aspen_snakemake/data/vcf/gatk/genotyped/52830.3.464152.AGCTTGAG-AGCTTGAG_p2.g.vcf.gz --variant /global/scratch/projects/fc_moilab/aphillips/aspen_snakemake/data/vcf/gatk/genotyped/52832.2.464561.GTGTCAAC-GTATCGTG_p3.g.vcf.gz -o test.vcf.gz -R /global/scratch/projects/fc_moilab/projects/aspen/genome/CAM1604/Populus_tremuloides_var_CAM1604-4_HAP1_V2_release/Populus_tremuloides_var_CAM1604-4/sequences/Populus_tremuloides_var_CAM1604-4_HAP1.mainGenome.fast
 rule combine_gvcfs:
     input:
-        vcfs = expand("data/vcf/gatk/genotyped/{geno}_p{geno_ploidy}.g.vcf.gz", geno = GENOTYPE, geno_ploidy = GENOTYPE_PLOIDY),
+        vcfs = expand("/global/scratch/users/arphillips/data/vcf/gatk/genotyped/{geno}_p{geno_ploidy}.g.vcf.gz", geno = GENOTYPE, geno_ploidy = GENOTYPE_PLOIDY),
         ref = config["data"]["reference"]["genome"]
     output:
         "data/vcf/gatk/genotyped/wgs_aspen.all.{chr}.g.vcf.gz"
