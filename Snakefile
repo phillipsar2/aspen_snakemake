@@ -45,9 +45,10 @@ DATE = datetime.datetime.utcnow().strftime("%Y-%m-%d")
 #print(GENO)
 
 # Ploidy genotype pairing
-pgfile = pd.read_csv("metadata/ploidy.geno.1255.2026-08-07.csv", sep = ",", header = 0)
+#pgfile = pd.read_csv("metadata/ploidy.geno.1255.2026-08-07.csv", sep = ",", header = 0)
 #pgfile = pd.read_csv("metadata/ploidy.geno.1127.2025-09-30.triploids.csv", sep = ",", header = 0)
 #pgfile = pd.read_csv("metadata/california/california.ploidy.geno.01-20-2026.triploids.csv",sep = ",", header = 0)
+pgfile = pd.read_csv("metadata/california/california.ploidy.geno.12-21-2026.csv", sep = ",", header = 0)
 GENOTYPE =  list(pgfile["sample"])
 GENOTYPE_PLOIDY = list(pgfile.ploidy)
 
@@ -67,8 +68,8 @@ rule all:
 #        plas_fastq = expand("/global/scratch/users/arphillips/data/plastid/fastq/{sample}.R1.fastq.gz", sample = SAMPLE)
       ## Genotyping
 #         haplotype = expand("data/vcf/gatk/called/{geno}_p{geno_ploidy}.{region}.haplo.g.vcf.gz", geno = GENOTYPE, region = CHR, geno_ploidy = GENOTYPE_PLOIDY)
-        genotyping = expand("/global/scratch/users/arphillips/data/vcf/gatk/genotyped/{geno}_p{geno_ploidy}.g.vcf.gz", zip,geno = GENOTYPE, geno_ploidy = GENOTYPE_PLOIDY)
-#        merge_vcfs = expand("data/vcf/gatk/genotyped/wgs_aspen.all.{chr}.g.vcf.gz", chr = CHR)
+#        genotyping = expand("/global/scratch/users/arphillips/data/vcf/gatk/genotyped/{geno}_p{geno_ploidy}.g.vcf.gz", zip,geno = GENOTYPE, geno_ploidy = GENOTYPE_PLOIDY)
+        merge_vcfs = expand("data/vcf/gatk/genotyped/wgs_aspen.all.{chr}.g.vcf.gz", chr = REGION)
       ## Filtering
 #        qual = expand("reports/filtering/{geno}_p{geno_ploidy}.table",  zip,geno = GENOTYPE, geno_ploidy = GENOTYPE_PLOIDY)
 

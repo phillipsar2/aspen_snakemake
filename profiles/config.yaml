@@ -155,18 +155,29 @@ set-resources:
     runtime: "4320m"
     slurm_partition: "savio4_htc"
 
-  indv_geno:
+  challenge:
     cpus_per_task: 6
-    runtime: "4320m"
-    slurm_partition: "savio3_htc"
+    runtime: "5760m"
+    slurm_partition: "savio2_htc"
+    slurm_qos: "savio_long"
+
+  indv_geno:
+    cpus_per_task: 10
+    runtime: "1440m"
+    slurm_partition: "savio4_htc"
     slurm_account: "co_moilab"
 
   merge_gvcfs:
     cpus_per_task: 6
     runtime: "1440m"
-    slurm_partition: "savio3_htc"
+    slurm_partition: "savio4_htc"
     slurm_account: "co_moilab"
 
+  combine_gvcfs:
+    cpus_per_task: 10
+    runtime: "4320m"
+    slurm_partition: "savio4_htc"
+    slurm_account: "co_moilab"
 
   # ----------------------------------------------------------------------
   #     mpileup

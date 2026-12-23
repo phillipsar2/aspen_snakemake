@@ -13,8 +13,7 @@
 # Align TOZ19 ref to reference genome
 # -a output to SAM
 
-ref="/global/scratch/projects/fc_moilab/PROJECTS/aspen/genome/CAM1604/Populus_tremuloides_var_CAM1604-4_HAP1_release/Populus_tremuloides_var_CAM1604-4/sequences/Populus_tremuloides_var_CAM1604-4_HAP1.mainGenome.fasta"
-#ref="/global/scratch/projects/fc_moilab/PROJECTS/aspen/genome/CAM1604/Populus_tremuloides_var_CAM1604-4_HAP2_release/Populus_tremuloides_var_CAM1604-4/sequences/Populus_tremuloides_var_CAM1604-4_HAP2.mainGenome.fasta"
+ref="/global/scratch/projects/fc_moilab/projects/aspen/genome/CAM1604/Populus_tremuloides_var_CAM1604-4_HAP1_V2_release/Populus_tremuloides_var_CAM1604-4/sequences/Populus_tremuloides_var_CAM1604-4_HAP1.mainGenome.fasta"
 #toz="ref/toz19_ref/Potri.019G047300.fasta"
 toz="ref/toz19_ref/TOZ19.fasta"
 out="ref/CAM1604/TOZ19_minimap.HAP1.paf"
