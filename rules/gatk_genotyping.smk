@@ -109,7 +109,7 @@ rule combine_gvcfs:
     shell:
         """
         mkdir -p data/vcf/gatk/genotyped
-        java -Xmx32g \
+        /global/scratch/users/arphillips/toolz/.conda/envs/gatk3/bin/java -Xmx64g \
         -jar /global/home/users/arphillips/software/gatk3/GenomeAnalysisTK-3.8-1-0-gf15c1c3ef/GenomeAnalysisTK.jar \
         -T CombineVariants \
         -V {params.extra} \
@@ -117,7 +117,7 @@ rule combine_gvcfs:
         -L {params.chr} \
         -o {output} \
         -maxRuntime 3 -maxRuntimeUnits DAYS \
-        -nt 8 -no_cmdline_in_header \
+        -nt 18 -no_cmdline_in_header \
         --genotypemergeoption UNIQUIFY
         """
         

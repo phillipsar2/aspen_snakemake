@@ -174,8 +174,9 @@ set-resources:
     slurm_account: "co_moilab"
 
   combine_gvcfs:
-    cpus_per_task: 10
+    cpus_per_task: 20
     runtime: "4320m"
+    mem_mb: 192000
     slurm_partition: "savio4_htc"
     slurm_account: "co_moilab"
 
